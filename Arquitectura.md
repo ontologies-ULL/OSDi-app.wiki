@@ -41,7 +41,7 @@ El frontend nunca manipula la ontología directamente. Toda operación sobre el 
 
 ## Estructura de carpetas
 
-OSDi-app/\n
+OSDi-app/
 
 ├── frontend/
 │   └── src/

@@ -42,11 +42,9 @@ El frontend nunca manipula la ontología directamente. Toda operación sobre el 
 ## Estructura de carpetas
 
 OSDi-app/
-
+```
 ├── frontend/
-
 │   └── src/
-
 │       ├── api/              # Llamadas al backend (ontology.js)
 │       ├── components/       # Componentes reutilizables (cards, toggles...)
 │       ├── hooks/            # Custom hooks (useExpandableList, useSaveStatus...)
@@ -59,7 +57,7 @@ OSDi-app/
 ├── projects/             # Ficheros .owl de cada proyecto
 └── tests/
 └── test_main.py      # Suite de tests con pytest
-
+```
 
 
 ---

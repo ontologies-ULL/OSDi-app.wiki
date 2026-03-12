@@ -44,7 +44,9 @@ El frontend nunca manipula la ontología directamente. Toda operación sobre el 
 OSDi-app/
 
 ├── frontend/
+
 │   └── src/
+
 │       ├── api/              # Llamadas al backend (ontology.js)
 │       ├── components/       # Componentes reutilizables (cards, toggles...)
 │       ├── hooks/            # Custom hooks (useExpandableList, useSaveStatus...)

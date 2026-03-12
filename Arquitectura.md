@@ -42,6 +42,7 @@ El frontend nunca manipula la ontología directamente. Toda operación sobre el 
 ## Estructura de carpetas
 
 OSDi-app/
+
 ├── frontend/
 │   └── src/
 │       ├── api/              # Llamadas al backend (ontology.js)

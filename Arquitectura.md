@@ -56,7 +56,7 @@ OSDi-app/
 │       └── main.py       # Endpoints FastAPI
 ├── projects/             # Ficheros .owl de cada proyecto
 └── tests/
-└── test_main.py      # Suite de tests con pytest
+    └── test_main.py      # Suite de tests con pytest
 ```
 
 

@@ -8,23 +8,7 @@ Esta página describe la estructura general del sistema, las tecnologías emplea
 
 OSDi App sigue una arquitectura cliente-servidor de dos capas:
 
-┌─────────────────────────────────┐
-│         Navegador (React)        │
-│   Formularios → API calls        │
-└───────────────┬─────────────────┘
-│ HTTP (JSON)
-▼
-┌─────────────────────────────────┐
-│        Backend (FastAPI)         │
-│   Endpoints REST → rdflib        │
-└───────────────┬─────────────────┘
-│ lectura/escritura
-▼
-┌─────────────────────────────────┐
-│       Fichero .owl (OWL/RDF)     │
-│   Ontología OSDi del proyecto    │
-└─────────────────────────────────┘
-
+<img width="1024" height="768" alt="Gráfico Diagrama de Ishikawa Profesional Azul (2)" src="https://github.com/user-attachments/assets/61adb64b-1060-40ee-802b-9e8e69de203c" />
 
 
 El frontend nunca manipula la ontología directamente. Toda operación sobre el grafo RDF pasa por el backend, que expone una API REST que abstrae la complejidad de rdflib y owlready2.

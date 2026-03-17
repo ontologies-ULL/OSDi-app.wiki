@@ -17,9 +17,9 @@ StaDiOS proporciona la estructura semántica necesaria para modelar enfermedades
 Las clases de la ontología se organizan en distintos módulos temáticos:
 
 <html>
-  <body>
-    <!--StartFragment--><html><head></head><body>
-    Módulo | Clases
+<body>
+<!--StartFragment--><html><head></head><body>
+Módulo | Clases
 -- | --
 Enfermedad | Disease, InheritedDisease, RareDisease, InfectiousDisease
 Progresión clínica | Manifestation (ACUTE/CHRONIC), Development (NATURAL/MODIFIED)
@@ -30,8 +30,8 @@ Parámetros | DeterministicParameter, SecondOrderUncertaintyParameter, ModifierP
 Distribuciones | NormalDistributionExpression, UniformDistributionExpression, BetaDistributionExpression, GammaDistributionExpression
 Economía | Cost, Utility
 
-    </body></html><!--EndFragment-->
-  </body>
+</body></html><!--EndFragment-->
+</body>
 </html>
 
 ---

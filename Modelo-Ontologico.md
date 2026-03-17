@@ -65,6 +65,7 @@ Las propiedades permiten establecer relaciones entre entidades y definir sus atr
 | `hasCountry` | `xsd:string` | País de referencia de una población |
 | `hasAmount` | `xsd:double` | Valor monetario de un coste |
 | `hasCurrency` | `xsd:string` | Moneda del coste |
+| `hasCurrency` | `xsd:string` | Referencia del parámetro |
 
 ---
 

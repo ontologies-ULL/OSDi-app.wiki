@@ -12,7 +12,7 @@ Al acceder a la aplicación, el usuario debe identificarse con un nombre de usua
 - Una descripción del flujo de trabajo en tres pasos.
 - Una galería con los **proyectos anteriores** guardados en el servidor.
 
-> 📸 _[Captura: pantalla de inicio con el botón de crear proyecto y los proyectos guardados]_
+<img width="1424" height="1166" alt="Captura de pantalla 2026-03-08 183949" src="https://github.com/user-attachments/assets/7b145593-6673-4fc4-b0ce-b6450272afc3" />
 
 ---
 

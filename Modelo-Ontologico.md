@@ -71,32 +71,36 @@ Las propiedades permiten establecer relaciones entre entidades y definir sus atr
 
 ## 4. Modelado de la enfermedad y su progresión
 
-La enfermedad es la entidad central del modelo. La aplicación permite definirla en tres niveles:
-
 ### 4.1 Definición de la enfermedad
 
-El usuario introduce el nombre, una descripción clínica y su clasificación ontológica (hereditaria, rara, infecciosa). Opcionalmente, puede vincular códigos de sistemas de referencia externos como ICD-10, SNOMED CT, OMIM o Disease Ontology.
+El usuario introduce el nombre, una descripción clínica y su clasificación ontológica (hereditaria, rara, infecciosa). Opcionalmente puede vincular códigos de sistemas de referencia externos como ICD-10, SNOMED CT, OMIM o Disease Ontology.
 
-El resultado en la ontología es un individuo de clase `Disease` (junto a las subclases seleccionadas) con propiedades como `hasRefToICD` o `hasRefToSNOMED`:
+**Individual resultante en la ontología:**
 
-Individual: DeficienciaVitaminaB6
-Classes:   Disease, RareDisease, InheritedDisease
-Properties:
-hasRefToICD   → "E53.8"
-hasRefToOMIM  → "253260"
+> **`DeficienciaVitaminaB6`**
+> - **Clases:** `Disease` · `RareDisease` · `InheritedDisease`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `hasRefToICD` | `"E53.8"` |
+> | `hasRefToOMIM` | `"253260"` |
 
-
+---
 
 ### 4.2 Manifestaciones clínicas
 
 Cada manifestación representa un síntoma o complicación de la enfermedad. El usuario indica su nombre, descripción y tipo: **aguda** (`AcuteManifestation`) o **crónica** (`ChronicManifestation`).
 
-Individual: PerdidaAuditiva
-Classes:   ChronicManifestation
-Properties:
-hasDescription → "Deterioro progresivo de la capacidad auditiva"
+**Individual resultante en la ontología:**
 
+> **`PerdidaAuditiva`**
+> - **Clases:** `ChronicManifestation`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `hasDescription` | `"Deterioro progresivo de la capacidad auditiva"` |
 
+---
 
 ### 4.3 Reglas de combinación
 
@@ -105,33 +109,37 @@ Las reglas de combinación agrupan manifestaciones y definen cómo coexisten en 
 | Tipo | Clase | Significado |
 |------|-------|-------------|
 | **Coexistente** | `CoexistentDiseaseProgressionSet` | Todas las manifestaciones pueden darse simultáneamente |
-| **Alternativa** | `AlternativeDiseaseProgressionSet` | Solo una de las manifestaciones ocurre (mutuamente excluyentes) |
-| **Secuencial** | `SequentialDiseaseProgressionSet` | Las manifestaciones se suceden en orden temporal |
+| **Alternativa** | `AlternativeDiseaseProgressionSet` | Solo una ocurre (mutuamente excluyentes). Admite `hasNullProgression` |
+| **Secuencial** | `SequentialDiseaseProgressionSet` | Las manifestaciones se suceden en orden temporal. Se indica la primera con `hasFirst` |
 
-Las reglas alternativas admiten la propiedad `hasNullProgression` (ninguna manifestación ocurre) y las secuenciales permiten indicar la primera manifestación mediante `hasFirst`.
+**Individual resultante en la ontología:**
 
-Individual: ReglaCombinacionCoexistente
-Classes:   CoexistentDiseaseProgressionSet
-Properties:
-hasDescription       → "Las manifestaciones pueden coexistir"
-hasDiseaseProgression → PerdidaAuditiva
-hasDiseaseProgression → ProblemasVisuales
-hasDiseaseProgression → DeficitNeurologico
+> **`ReglaCombinacionCoexistente`**
+> - **Clases:** `CoexistentDiseaseProgressionSet`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `hasDescription` | `"Las manifestaciones pueden coexistir"` |
+> | `hasDiseaseProgression` | `PerdidaAuditiva` |
+> | `hasDiseaseProgression` | `ProblemasVisuales` |
+> | `hasDiseaseProgression` | `DeficitNeurologico` |
 
-
+---
 
 ### 4.4 Desarrollos clínicos
 
 Un desarrollo (*Development*) modela una forma concreta de evolución de la enfermedad, agrupando manifestaciones y reglas de combinación. Por ejemplo, "historia natural sin cribado" y "con cribado precoz" serían dos desarrollos distintos de la misma patología.
 
-Individual: HistoriaNaturalSinCribado
-Classes:   Development
-Properties:
-hasDescription       → "Progresión sin intervención de detección"
-hasDiseaseProgression → ManifestacionAguda
-hasDiseaseProgression → ReglaCombinacionCoexistente
+**Individual resultante en la ontología:**
 
-
+> **`HistoriaNaturalSinCribado`**
+> - **Clases:** `Development`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `hasDescription` | `"Progresión sin intervención de detección"` |
+> | `hasDiseaseProgression` | `ManifestacionAguda` |
+> | `hasDiseaseProgression` | `ReglaCombinacionCoexistente` |
 
 ---
 
@@ -141,72 +149,84 @@ La página de población permite definir el grupo de pacientes sobre el que se a
 
 Los parámetros pueden ser **deterministas** (valor único) o **estocásticos** (con distribución de probabilidad). En el caso estocástico, se crea un individuo adicional que representa la distribución, que puede ser Normal, Uniforme, Beta o Gamma.
 
-Individual: PoblacionEspanola
-Classes:   Population
-Properties:
-hasDescription          → "Adultos en España con predisposición genética"
-hasGeographicalContext  → "Spain @https://www.wikidata.org/wiki/Q29"
-hasMinAge               → 18
-hasMaxAge               → 75
-hasSize                 → 540963
-hasAge                  → PoblacionEspanola_Age
-hasSex                  → PoblacionEspanola_FemaleProportion
-hasLifeExpectancy       → PoblacionEspanola_LifeExpectancy
-hasEpidemiologicalParameter → Enfermedad_Prevalencia
-hasEpidemiologicalParameter → Enfermedad_Incidencia
-hasEpidemiologicalParameter → Enfermedad_Mortalidad
+**Individuos resultantes en la ontología:**
 
-Individual: Enfermedad_Prevalencia
-Classes:   Parameter, EpidemiologicalParameter, SecondOrderUncertaintyParameter
-Properties:
-hasExpectedValue              → 0.0000147885
-hasSource                     → "PubMed 2023"
-hasDataItemType               → DI_Prevalence
-hasUncertaintyCharacterization → Enfermedad_Prevalencia_Distribution
+> **`PoblacionEspanola`**
+> - **Clases:** `Population`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `hasDescription` | `"Adultos en España con predisposición genética"` |
+> | `hasGeographicalContext` | `"Spain"` |
+> | `hasMinAge` | `18` |
+> | `hasMaxAge` | `75` |
+> | `hasSize` | `540963` |
+> | `hasAge` | `PoblacionEspanola_Age` |
+> | `hasSex` | `PoblacionEspanola_FemaleProportion` |
+> | `hasLifeExpectancy` | `PoblacionEspanola_LifeExpectancy` |
+> | `hasEpidemiologicalParameter` | `Enfermedad_Prevalencia` |
+> | `hasEpidemiologicalParameter` | `Enfermedad_Incidencia` |
+> | `hasEpidemiologicalParameter` | `Enfermedad_Mortalidad` |
 
-Individual: Enfermedad_Prevalencia_Distribution
-Classes:   BetaDistributionExpression
-Properties:
-hasAlfaParameter → 2.0
-hasBetaParameter → 38.0
+> **`Enfermedad_Prevalencia`**
+> - **Clases:** `Parameter` · `EpidemiologicalParameter` · `SecondOrderUncertaintyParameter`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `hasExpectedValue` | `0.0000147885` |
+> | `hasSource` | `"PubMed 2023"` |
+> | `hasDataItemType` | `DI_Prevalence` |
+> | `hasUncertaintyCharacterization` | `Enfermedad_Prevalencia_Distribution` |
 
-
+> **`Enfermedad_Prevalencia_Distribution`**
+> - **Clases:** `BetaDistributionExpression`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `hasAlfaParameter` | `2.0` |
+> | `hasBetaParameter` | `38.0` |
 
 ---
 
 ## 6. Modelado de intervenciones
 
-Las intervenciones representan estrategias terapéuticas, de cribado o diagnóstico evaluadas en el modelo. Para cada una se pueden definir costes, utilidades y efectos modificadores.
+Las intervenciones representan estrategias terapéuticas, de cribado o diagnóstico evaluadas en el modelo. Para cada una se pueden definir costes, utilidades y efectos modificadores. Las de cribado y diagnóstico admiten adicionalmente parámetros de sensibilidad y especificidad.
 
-Los tipos disponibles son `TherapeuticIntervention`, `ScreeningIntervention` y `DiagnosisIntervention`. Las intervenciones de cribado y diagnóstico admiten adicionalmente parámetros de sensibilidad y especificidad.
+Cada coste, utilidad o efecto se modela como un individuo `Parameter` independiente, permitiendo expresar su incertidumbre mediante distribuciones.
 
-Cada coste, utilidad o efecto se modela como un individuo independiente de tipo `Parameter`, permitiendo expresar su incertidumbre mediante distribuciones.
+**Individuos resultantes en la ontología:**
 
-Individual: ProgramaCribadoNeonatal
-Classes:   ScreeningIntervention
-Properties:
-isAssessedIntervention → true
-hasDescription         → "Detección precoz de la enfermedad X en recién nacidos"
-hasCost                → ProgramaCribadoNeonatal_CostePrograma
-hasUtility             → ProgramaCribadoNeonatal_CalidadDeVida
-hasSensitivity         → ProgramaCribadoNeonatal_Sensibilidad
-hasSpecificity         → ProgramaCribadoNeonatal_Especificidad
-involvesModification   → ProgramaCribadoNeonatal_EfectoDeteccion
+> **`ProgramaCribadoNeonatal`**
+> - **Clases:** `ScreeningIntervention`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `isAssessedIntervention` | `true` |
+> | `hasDescription` | `"Detección precoz de la enfermedad X en recién nacidos"` |
+> | `hasCost` | `ProgramaCribadoNeonatal_CostePrograma` |
+> | `hasUtility` | `ProgramaCribadoNeonatal_CalidadDeVida` |
+> | `hasSensitivity` | `ProgramaCribadoNeonatal_Sensibilidad` |
+> | `hasSpecificity` | `ProgramaCribadoNeonatal_Especificidad` |
+> | `involvesModification` | `ProgramaCribadoNeonatal_EfectoDeteccion` |
 
-Individual: ProgramaCribadoNeonatal_CostePrograma
-Classes:   Parameter, Cost, SecondOrderUncertaintyParameter
-Properties:
-hasExpectedValue              → 500.0
-appliesOneTime                → false
-hasYear                       → 2023
-hasSource                     → "Ministerio de Sanidad 2023"
-hasDataItemType               → Currency_Euro
-hasUncertaintyCharacterization → ProgramaCribadoNeonatal_CostePrograma_Distribution
+> **`ProgramaCribadoNeonatal_CostePrograma`**
+> - **Clases:** `Parameter` · `Cost` · `SecondOrderUncertaintyParameter`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `hasExpectedValue` | `500.0` |
+> | `appliesOneTime` | `false` |
+> | `hasYear` | `2023` |
+> | `hasSource` | `"Ministerio de Sanidad 2023"` |
+> | `hasDataItemType` | `Currency_Euro` |
+> | `hasUncertaintyCharacterization` | `ProgramaCribadoNeonatal_CostePrograma_Distribution` |
 
-Individual: ProgramaCribadoNeonatal_EfectoDeteccion
-Classes:   Parameter, ModifierParameter, SecondOrderUncertaintyParameter
-Properties:
-hasExpectedValue → 0.45
-hasDescription   → "Reduce la mortalidad un 45%"
-hasDataItemType  → DI_RelativeRisk
-modifies         → Enfermedad_Mortalidad
+> **`ProgramaCribadoNeonatal_EfectoDeteccion`**
+> - **Clases:** `Parameter` · `ModifierParameter` · `SecondOrderUncertaintyParameter`
+>
+> | Propiedad | Valor |
+> |-----------|-------|
+> | `hasExpectedValue` | `0.45` |
+> | `hasDescription` | `"Reduce la mortalidad un 45%"` |
+> | `hasDataItemType` | `DI_RelativeRisk` |
+> | `modifies` | `Enfermedad_Mortalidad` |

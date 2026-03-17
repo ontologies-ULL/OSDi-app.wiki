@@ -1,116 +1,108 @@
-# Ontología base
+# Modelo Ontológico
 
-La aplicación OSDi se basa en la ontología StaDiOS (Standard Description of Diseases for Ontology Studies), cuya IRI es:
+## 1. Ontología base
+
+La aplicación OSDi se basa en la ontología **StaDiOS** (*Standard Description of Diseases for Ontology Studies*), cuya IRI es:
 
 http://www.semanticweb.org/storh/ontologies/2022/11/StaDiOS
 
-El archivo de la ontología en formato .owl se encuentra en:
 
-frontend/public/StaDiOS.owl
+
+El archivo de la ontología en formato `.owl` se encuentra en `frontend/public/StaDiOS.owl`.
 
 StaDiOS proporciona la estructura semántica necesaria para modelar enfermedades, su progresión, las intervenciones y los parámetros asociados dentro del sistema.
 
 ---
 
-## Clases principales
+## 2. Clases principales
 
 Las clases de la ontología se organizan en distintos módulos temáticos:
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Módulo | Clases
--- | --
-Enfermedad | Disease, InheritedDisease, RareDisease, InfectiousDisease
-Progresión clínica | Manifestation (ACUTE/CHRONIC), Development (NATURAL/MODIFIED)
-Reglas de combinación | CoexistentDiseaseProgressionSet, AlternativeDiseaseProgressionSet, SequentialDiseaseProgressionSet
-Intervenciones | Intervention, TreatmentStrategy, DetectionStrategy, FollowUpStrategy
-Población | Population, EpidemiologicalParameter, Attribute
-Parámetros | DeterministicParameter, SecondOrderUncertaintyParameter, ModifierParameter
-Distribuciones | NormalDistributionExpression, UniformDistributionExpression, BetaDistributionExpression, GammaDistributionExpression
-Economía | Cost, Utility
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+| Módulo | Clases |
+|--------|--------|
+| **Enfermedad** | `Disease`, `InheritedDisease`, `RareDisease`, `InfectiousDisease` |
+| **Progresión clínica** | `Manifestation` (ACUTE/CHRONIC), `Development` (NATURAL/MODIFIED) |
+| **Reglas de combinación** | `CoexistentDiseaseProgressionSet`, `AlternativeDiseaseProgressionSet`, `SequentialDiseaseProgressionSet` |
+| **Intervenciones** | `Intervention`, `TreatmentStrategy`, `DetectionStrategy`, `FollowUpStrategy` |
+| **Población** | `Population`, `EpidemiologicalParameter`, `Attribute` |
+| **Parámetros** | `DeterministicParameter`, `SecondOrderUncertaintyParameter`, `ModifierParameter` |
+| **Distribuciones** | `NormalDistributionExpression`, `UniformDistributionExpression`, `BetaDistributionExpression`, `GammaDistributionExpression` |
+| **Economía** | `Cost`, `Utility` |
 
 ---
 
-## Stack tecnológico
+## 3. Propiedades clave
 
-### Frontend
+Las propiedades permiten establecer relaciones entre entidades y definir sus atributos.
 
-| Tecnología | Uso |
-|-----------|-----|
-| React 18 | Framework de UI basado en componentes |
-| Vite | Bundler y servidor de desarrollo |
-| TailwindCSS v4 | Estilos utilitarios (`bg-linear-to-*`) |
-| Lucide React | Iconografía |
-| React Flow | Visualización del grafo de la ontología |
+**Object properties más relevantes:**
 
-### Backend
+| Propiedad | Descripción |
+|-----------|-------------|
+| `hasDiseaseDevelopments` | Relaciona una enfermedad con sus desarrollos clínicos |
+| `hasDevelopmentManifestations` | Relaciona un desarrollo con sus manifestaciones |
+| `hasManifestationCost` | Coste asociado a una manifestación |
+| `hasUtility` | Utilidad de salud asociada a una manifestación o población |
+| `hasEpidemiologicalParameter` | Parámetro epidemiológico de una población |
+| `hasUncertaintyCharacterization` | Distribución de incertidumbre de un parámetro estocástico |
+| `modifies` | Relación entre un `ModifierParameter` y el parámetro que modifica |
 
-| Tecnología | Uso |
-|-----------|-----|
-| FastAPI | Framework web para la API REST |
-| rdflib | Manipulación de grafos RDF/OWL |
-| owlready2 | Carga y validación de ontologías OWL |
-| pytest | Suite de tests automatizados |
-| uvicorn | Servidor ASGI para desarrollo |
+**Datatype properties más relevantes:**
 
----
-
-## Estructura de carpetas
-
-OSDi-app/
-```
-├── frontend/
-│   └── src/
-│       ├── api/              # Llamadas al backend (ontology.js)
-│       ├── components/       # Componentes reutilizables (cards, toggles...)
-│       ├── hooks/            # Custom hooks (useExpandableList, useSaveStatus...)
-│       └── pages/            # Una página por módulo de la app
-│
-└── backend/
-├── api/
-│   └── src/
-│       └── main.py       # Endpoints FastAPI
-├── projects/             # Ficheros .owl de cada proyecto
-└── tests/
-    └── test_main.py      # Suite de tests con pytest
-```
-
+| Propiedad | Tipo | Descripción |
+|-----------|------|-------------|
+| `hasDescription` | `xsd:string` | Descripción textual de la entidad |
+| `hasExpectedValue` | `xsd:double` | Valor esperado de un parámetro |
+| `hasProbability` | `xsd:double` | Probabilidad de ocurrencia |
+| `hasDuration` | `xsd:double` | Duración de una manifestación |
+| `hasOnSetAge` | `xsd:double` | Edad de inicio de una manifestación |
+| `hasCountry` | `xsd:string` | País de referencia de una población |
+| `hasAmount` | `xsd:double` | Valor monetario de un coste |
+| `hasCurrency` | `xsd:string` | Moneda del coste |
 
 ---
 
-## Flujo de datos
+## 4. Patrones ontológicos
 
-### Creación de un individuo OWL
+El modelo sigue varios patrones ontológicos que estructuran su comportamiento:
 
-1. El usuario rellena un formulario en el frontend
-2. El frontend llama a `createIndividual()` en `src/api/ontology.js`
-3. La función hace un `POST /individuals` con el payload JSON al backend
-4. FastAPI recibe la petición y usa rdflib para añadir el individuo al grafo
-5. El grafo se serializa y se escribe en el fichero `.owl` del proyecto activo
-6. El backend devuelve `{ "status": "ok", "label": "..." }` al frontend
-7. El frontend muestra el toast de éxito y actualiza el estado local
+### Strategy Pattern
+Las intervenciones se modelan mediante una estrategia compuesta por pasos (`TreatmentStepStrategy`, `DetectionStepStrategy`, `FollowUpStepStrategy`). Cada paso referencia una acción concreta (`Treatment`, `Detection`, `FollowUp`).
 
-### Parámetros estocásticos
+### Modification Pattern
+Las intervenciones pueden modificar parámetros de manifestaciones o desarrollos clínicos mediante entidades intermedias (`ManifestationModification`, `DevelopmentModification`), sin alterar directamente la entidad original.
 
-Los parámetros con incertidumbre siguen un paso adicional: antes de crear el individuo principal, el frontend llama a `buildDistribution()`, que crea el individuo de distribución (Normal, Beta, Gamma, Uniforme) y devuelve su label. Ese label se usa como valor de la propiedad `hasUncertaintyCharacterization` del parámetro principal.
+### Uncertainty Pattern
+Un parámetro puede ser determinista (`DeterministicParameter`) o estocástico (`SecondOrderUncertaintyParameter`). En el caso estocástico, se asocia a un individuo de distribución independiente mediante `hasUncertaintyCharacterization`.
+
+### Progression Pattern
+Las manifestaciones se agrupan mediante reglas de combinación que determinan cómo coexisten en el modelo:
+- **Coexistente** — todas las manifestaciones ocurren simultáneamente
+- **Alternativa** — solo una de las manifestaciones ocurre (mutuamente excluyentes)
+- **Secuencial** — las manifestaciones se suceden en orden temporal
 
 ---
 
-## Estado compartido (frontend)
+## 5. Estructura de un individuo
 
-El estado global de la aplicación se gestiona en `App.jsx` y se pasa por props:
+Los individuos en la ontología se definen mediante:
 
-| Estado | Descripción |
-|--------|-------------|
-| `diseaseData` | Identidad y referencias de la enfermedad activa |
-| `progressionElements` | Manifestaciones y reglas de la progresión |
-| `developmentElements` | Desarrollos de la enfermedad |
-| `populationData` | Parámetros epidemiológicos de la población |
-| `interventionsData` | Lista de intervenciones definidas |
+- Una **IRI única** con el formato `{base_ontología}#{label}`
+- Una o varias **clases** asociadas
+- **Object properties** que los relacionan con otros individuos
+- **Datatype properties** que describen sus atributos literales
 
-No se usa ninguna librería de gestión de estado global (Redux, Zustand). El árbol de props es suficientemente plano para no requerirlo.
+**Ejemplo — parámetro epidemiológico estocástico:**
+
+Individual: Diabetes_Prevalence
+Classes:   EpidemiologicalParameter, SecondOrderUncertaintyParameter
+Properties:
+hasExpectedValue             → 0.05
+hasSource                    → "WHO 2023"
+hasUncertaintyCharacterization → Diabetes_Prevalence_Distribution
+
+Individual: Diabetes_Prevalence_Distribution
+Classes:   BetaDistributionExpression
+Properties:
+hasAlfaParameter  → 2.0
+hasBetaParameter  → 38.0

@@ -26,11 +26,10 @@ OSDi App es una interfaz gráfica que permite a investigadores y economistas de 
 
 1. **Crea o carga un proyecto** desde la pantalla de inicio
 2. **Define la enfermedad** — nombre, tipo y referencias bibliográficas
-3. **Modela la progresión** — manifestaciones, reglas de combinación y desarrollos
-4. **Añade etapas** si la enfermedad tiene una estructura jerárquica de fases
-5. **Configura la población** — prevalencia, incidencia, mortalidad y esperanza de vida
-6. **Define las intervenciones** — costes, utilidades, efectos y parámetros de diagnóstico
-7. **Visualiza el grafo** para verificar la coherencia del modelo antes de exportar
+3. **Modela la progresión** — manifestaciones, reglas de combinación, desarrollos y etapas
+4. **Configura la población** — prevalencia, incidencia, mortalidad y esperanza de vida
+5. **Define las intervenciones** — costes, utilidades, efectos y parámetros de diagnóstico
+6. **Visualiza el grafo** para verificar la coherencia del modelo antes de exportar
 
 ---
 

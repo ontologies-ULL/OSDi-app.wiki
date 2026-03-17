@@ -68,27 +68,6 @@ El IRI del individuo se construye automáticamente como `{base_iri}#{label}`.
 
 El proyecto incluye una suite de tests de integración para el backend ubicada en `backend/api/tests/`. Los tests cubren todos los endpoints de la API usando `pytest` y el `TestClient` de FastAPI.
 
-### Ejecución
-
-```bash
-cd backend
-pytest
-```
-
-Con informe de cobertura:
-
-```bash
-pytest --cov=api/src
-```
-
-### Dependencias de testing
-
-```bash
-pip install pytest pytest-cov httpx
-```
-
----
-
 ### Cobertura de tests
 
 #### Carga y gestión de la ontología

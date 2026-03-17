@@ -64,26 +64,6 @@ El IRI del individuo se construye automáticamente como `{base_iri}#{label}`.
 
 ---
 
-### Formatos de exportación
-
-| Formato | Extensión | Tipo MIME |
-| --- | --- | --- |
-| OWL/RDF-XML | `.owl` | `application/rdf+xml` |
-| Turtle | `.ttl` | `text/turtle` |
-
----
-
-### CORS
-
-El servidor acepta peticiones desde los siguientes orígenes por defecto:
-
-- `http://localhost:5173` (Vite)
-- `http://localhost:3000`
-- `http://127.0.0.1:5173`
-- `http://127.0.0.1:3000`
-
----
-
 ## Tests
 
 El proyecto incluye una suite de tests de integración para el backend ubicada en `backend/api/tests/`. Los tests cubren todos los endpoints de la API usando `pytest` y el `TestClient` de FastAPI.

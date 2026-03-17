@@ -27,7 +27,8 @@ Primera sección del modelo. El usuario define la identidad de la patología:
 
 A la derecha del formulario se muestra un resumen en tiempo real con los datos introducidos y los elementos de progresión vinculados a la enfermedad.
 
-> 📸 _[Captura: formulario de enfermedad con la clasificación y los campos de referencia]_
+<img width="90%" alt="Captura de pantalla 2026-03-08 192202" src="https://github.com/user-attachments/assets/f0e6c16c-73ca-4b09-a4f6-cca0c94e81d7" />
+
 
 ---
 
@@ -45,7 +46,8 @@ El usuario define cada síntoma o complicación de la enfermedad:
 
 Las manifestaciones creadas se listan en la parte derecha y quedan disponibles para ser usadas en reglas de combinación y desarrollos.
 
-> 📸 _[Captura: formulario de manifestación con el selector de tipo aguda/crónica]_
+<img width="90%" alt="Captura de pantalla 2026-03-08 192522" src="https://github.com/user-attachments/assets/499c8f1d-17da-4e76-83c0-9cdd7db9c3f4" />
+
 
 ### Reglas de combinación
 
@@ -57,7 +59,7 @@ Permiten agrupar manifestaciones y definir cómo se relacionan entre sí:
 - **hasNullProgression** _(solo alternativa)_: indica que ninguna manifestación puede ocurrir
 - **hasFirst** _(solo secuencial)_: selecciona la manifestación de inicio
 
-> 📸 _[Captura: formulario de regla de combinación con el selector de tipo y las manifestaciones]_
+<img width="1014" height="915" alt="Captura de pantalla 2026-03-08 193214" src="https://github.com/user-attachments/assets/be435e48-37f8-450d-962f-efa62a38b1b1" />
 
 ---
 
@@ -71,7 +73,8 @@ El usuario define:
 - **Descripción**
 - **Elementos de progresión vinculados**: selección múltiple de manifestaciones y reglas ya creadas
 
-> 📸 _[Captura: formulario de desarrollo con los elementos de progresión seleccionables]_
+<img width="981" height="633" alt="Captura de pantalla 2026-03-08 193845" src="https://github.com/user-attachments/assets/b882775d-58ee-4405-9ce4-725bba4d78d0" />
+
 
 ---
 
@@ -83,7 +86,8 @@ Permite dividir la progresión de la enfermedad en fases jerárquicas. Para cada
 - **Descripción**
 - **Subprogresiones**: manifestaciones que pertenecen específicamente a esa etapa
 
-> 📸 _[Captura: formulario de etapas con las subprogresiones]_
+<img width="976" height="649" alt="Captura de pantalla 2026-03-08 195200" src="https://github.com/user-attachments/assets/112ab0d5-649f-4023-9568-75a9d111e2bf" />
+
 
 ---
 
@@ -99,7 +103,7 @@ Define el grupo de pacientes sobre el que se aplica el modelo. Se organiza en va
 
 Cada parámetro puede definirse como **determinista** (valor único) o **estocástico** (con distribución Normal, Uniforme, Beta o Gamma), indicando en ambos casos el valor esperado y la fuente bibliográfica.
 
-> 📸 _[Captura: sección de parámetros epidemiológicos con el selector determinista/estocástico]_
+<img width="638" height="1021" alt="Captura de pantalla 2026-03-17 132926" src="https://github.com/user-attachments/assets/b2c3c87a-9941-47ba-8f35-f95c75544691" />
 
 ---
 
@@ -120,7 +124,7 @@ Y para cada intervención puede añadir:
 
 Todos los parámetros admiten modo estocástico con distribución de probabilidad.
 
-> 📸 _[Captura: formulario de intervención con los bloques de costes, utilidades y efectos]_
+<img width="1183" height="534" alt="Captura de pantalla 2026-03-09 104636" src="https://github.com/user-attachments/assets/3b661660-5996-411f-9b46-e168e7ae7d36" />
 
 ---
 
@@ -130,4 +134,4 @@ En todas las páginas de definición del modelo está disponible un **grafo inte
 
 El grafo se actualiza automáticamente conforme el usuario va guardando elementos.
 
-> 📸 _[Captura: grafo interactivo con nodos de enfermedad, manifestaciones y reglas conectados]_
+<img width="1254" height="1107" alt="Captura de pantalla 2026-03-08 194657" src="https://github.com/user-attachments/assets/ad7b83a4-e33f-4cfe-b549-8ca5ccca3754" />

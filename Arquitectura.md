@@ -12,8 +12,6 @@ OSDi App sigue una arquitectura cliente-servidor de dos capas:
   <img width="90%" alt="Gráfico Diagrama de Ishikawa Profesional Azul (2)" src="https://github.com/user-attachments/assets/61adb64b-1060-40ee-802b-9e8e69de203c" />
 </p>
 
-El flujo de datos dentro de la aplicación sigue un patrón relativamente sencillo. Cuando un usuario interactúa con la interfaz, por ejemplo rellenando los formularios para crear una enfermedad, el frontend genera una petición HTTP que se envía a la API REST. El servidor recibe esta solicitud, valida los datos y ejecuta la lógica necesaria en la ontología usando owlready2. Una vez realizada esta operación, el servidor devuelve en formato JSON una respuesta que finalmente utilizará el frontend para actualizar la interfaz de usuario.
-
 El frontend nunca manipula la ontología directamente. Toda operación sobre el grafo RDF pasa por el backend, que expone una API REST que abstrae la complejidad de rdflib y owlready2.
 
 ---

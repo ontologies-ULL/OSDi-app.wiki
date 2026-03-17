@@ -2,15 +2,14 @@
 
 ## 1. Ontología base
 
-La aplicación OSDi se basa en la ontología **StaDiOS** (*Standard Description of Diseases for Ontology Studies*), cuya IRI es:
+La aplicación OSDi-app se basa en la ontología **OSDi** (*Ontology for the Simulation of Diseases*), cuya IRI es:
 
-http://www.semanticweb.org/storh/ontologies/2022/11/StaDiOS
+https://w3id.org/ontologies-ULL/OSDi
 
 
+El archivo de la ontología en formato `.owl` se encuentra en `docs/latest/ontology.owl`.
 
-El archivo de la ontología en formato `.owl` se encuentra en `frontend/public/StaDiOS.owl`.
-
-StaDiOS proporciona la estructura semántica necesaria para modelar enfermedades, su progresión, las intervenciones y los parámetros asociados dentro del sistema.
+OSDi proporciona la estructura semántica necesaria para modelar enfermedades, su progresión, las intervenciones y los parámetros asociados dentro del sistema.
 
 ---
 
@@ -18,16 +17,23 @@ StaDiOS proporciona la estructura semántica necesaria para modelar enfermedades
 
 Las clases de la ontología se organizan en distintos módulos temáticos:
 
-| Módulo | Clases |
-|--------|--------|
-| **Enfermedad** | `Disease`, `InheritedDisease`, `RareDisease`, `InfectiousDisease` |
-| **Progresión clínica** | `Manifestation` (ACUTE/CHRONIC), `Development` (NATURAL/MODIFIED) |
-| **Reglas de combinación** | `CoexistentDiseaseProgressionSet`, `AlternativeDiseaseProgressionSet`, `SequentialDiseaseProgressionSet` |
-| **Intervenciones** | `Intervention`, `TreatmentStrategy`, `DetectionStrategy`, `FollowUpStrategy` |
-| **Población** | `Population`, `EpidemiologicalParameter`, `Attribute` |
-| **Parámetros** | `DeterministicParameter`, `SecondOrderUncertaintyParameter`, `ModifierParameter` |
-| **Distribuciones** | `NormalDistributionExpression`, `UniformDistributionExpression`, `BetaDistributionExpression`, `GammaDistributionExpression` |
-| **Economía** | `Cost`, `Utility` |
+## 2. Clases principales
+
+| Clase | Función |
+|-------|---------|
+| `Disease` | Representa una patología o condición médica que afecta a un individuo. |
+| `Disease Progression` | Define la evolución de una enfermedad a lo largo del horizonte temporal del modelo. |
+| `Manifestation` | Representa los diferentes síntomas o complicaciones que pueden aparecer durante el transcurso de una enfermedad. |
+| `Development` | Modela las diferentes manifestaciones y etapas que puede sufrir la progresión de una enfermedad. |
+| `Stage` | Define las distintas fases que componen la progresión de la patología. |
+| `Parameter` | Constituye un conjunto de variables que intervienen en el cálculo de resultados o en la descripción de ciertas entidades del modelo. Pueden expresarse mediante valores numéricos o atributos cualitativos. |
+| `Parameter Nature` | Clasifica la naturaleza del parámetro dentro del modelo, indicando si su valor es determinístico, estocástico de primer o segundo orden, o calculado. |
+| `Probability Distribution Expression` | Representa las distribuciones de probabilidad empleadas para capturar la incertidumbre de los parámetros o resultados. |
+| `Pathway` | Describe la cadena de estados o acontecimientos que explican la aparición, desarrollo o manifestación de una enfermedad. |
+| `Attribute` | Representa un elemento descriptivo que permite definir las características de los individuos de la población afectada dentro del modelo. |
+| `Population` | Define los distintos grupos poblacionales, incorporando información demográfica, epidemiológica y otros atributos relevantes. |
+| `Intervention` | Modela las diferentes estrategias terapéuticas que pueden modificar la evolución de una patología y el uso de recursos sanitarios, objeto de evaluación o usadas como comparadores en el análisis económico. |
+
 
 ---
 

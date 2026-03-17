@@ -9,7 +9,7 @@ Esta página describe la estructura general del sistema, las tecnologías emplea
 OSDi App sigue una arquitectura cliente-servidor de dos capas:
 
 <p align="center">
-  <img width="80%" alt="Gráfico Diagrama de Ishikawa Profesional Azul (2)" src="https://github.com/user-attachments/assets/61adb64b-1060-40ee-802b-9e8e69de203c" />
+  <img width="90%" alt="Gráfico Diagrama de Ishikawa Profesional Azul (2)" src="https://github.com/user-attachments/assets/61adb64b-1060-40ee-802b-9e8e69de203c" />
 </p>
 
 

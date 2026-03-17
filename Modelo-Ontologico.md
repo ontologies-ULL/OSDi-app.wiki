@@ -69,47 +69,144 @@ Las propiedades permiten establecer relaciones entre entidades y definir sus atr
 
 ---
 
-## 4. Patrones ontológicos
+## 4. Modelado de la enfermedad y su progresión
 
-El modelo sigue varios patrones ontológicos que estructuran su comportamiento:
+La enfermedad es la entidad central del modelo. La aplicación permite definirla en tres niveles:
 
-### Strategy Pattern
-Las intervenciones se modelan mediante una estrategia compuesta por pasos (`TreatmentStepStrategy`, `DetectionStepStrategy`, `FollowUpStepStrategy`). Cada paso referencia una acción concreta (`Treatment`, `Detection`, `FollowUp`).
+### 4.1 Definición de la enfermedad
 
-### Modification Pattern
-Las intervenciones pueden modificar parámetros de manifestaciones o desarrollos clínicos mediante entidades intermedias (`ManifestationModification`, `DevelopmentModification`), sin alterar directamente la entidad original.
+El usuario introduce el nombre, una descripción clínica y su clasificación ontológica (hereditaria, rara, infecciosa). Opcionalmente, puede vincular códigos de sistemas de referencia externos como ICD-10, SNOMED CT, OMIM o Disease Ontology.
 
-### Uncertainty Pattern
-Un parámetro puede ser determinista (`DeterministicParameter`) o estocástico (`SecondOrderUncertaintyParameter`). En el caso estocástico, se asocia a un individuo de distribución independiente mediante `hasUncertaintyCharacterization`.
+El resultado en la ontología es un individuo de clase `Disease` (junto a las subclases seleccionadas) con propiedades como `hasRefToICD` o `hasRefToSNOMED`:
 
-### Progression Pattern
-Las manifestaciones se agrupan mediante reglas de combinación que determinan cómo coexisten en el modelo:
-- **Coexistente** — todas las manifestaciones ocurren simultáneamente
-- **Alternativa** — solo una de las manifestaciones ocurre (mutuamente excluyentes)
-- **Secuencial** — las manifestaciones se suceden en orden temporal
+Individual: DeficienciaVitaminaB6
+Classes:   Disease, RareDisease, InheritedDisease
+Properties:
+hasRefToICD   → "E53.8"
+hasRefToOMIM  → "253260"
+
+
+
+### 4.2 Manifestaciones clínicas
+
+Cada manifestación representa un síntoma o complicación de la enfermedad. El usuario indica su nombre, descripción y tipo: **aguda** (`AcuteManifestation`) o **crónica** (`ChronicManifestation`).
+
+Individual: PerdidaAuditiva
+Classes:   ChronicManifestation
+Properties:
+hasDescription → "Deterioro progresivo de la capacidad auditiva"
+
+
+
+### 4.3 Reglas de combinación
+
+Las reglas de combinación agrupan manifestaciones y definen cómo coexisten en el modelo. Existen tres tipos:
+
+| Tipo | Clase | Significado |
+|------|-------|-------------|
+| **Coexistente** | `CoexistentDiseaseProgressionSet` | Todas las manifestaciones pueden darse simultáneamente |
+| **Alternativa** | `AlternativeDiseaseProgressionSet` | Solo una de las manifestaciones ocurre (mutuamente excluyentes) |
+| **Secuencial** | `SequentialDiseaseProgressionSet` | Las manifestaciones se suceden en orden temporal |
+
+Las reglas alternativas admiten la propiedad `hasNullProgression` (ninguna manifestación ocurre) y las secuenciales permiten indicar la primera manifestación mediante `hasFirst`.
+
+Individual: ReglaCombinacionCoexistente
+Classes:   CoexistentDiseaseProgressionSet
+Properties:
+hasDescription       → "Las manifestaciones pueden coexistir"
+hasDiseaseProgression → PerdidaAuditiva
+hasDiseaseProgression → ProblemasVisuales
+hasDiseaseProgression → DeficitNeurologico
+
+
+
+### 4.4 Desarrollos clínicos
+
+Un desarrollo (*Development*) modela una forma concreta de evolución de la enfermedad, agrupando manifestaciones y reglas de combinación. Por ejemplo, "historia natural sin cribado" y "con cribado precoz" serían dos desarrollos distintos de la misma patología.
+
+Individual: HistoriaNaturalSinCribado
+Classes:   Development
+Properties:
+hasDescription       → "Progresión sin intervención de detección"
+hasDiseaseProgression → ManifestacionAguda
+hasDiseaseProgression → ReglaCombinacionCoexistente
+
+
 
 ---
 
-## 5. Estructura de un individuo
+## 5. Modelado de la población
 
-Los individuos en la ontología se definen mediante:
+La página de población permite definir el grupo de pacientes sobre el que se aplica el modelo, incluyendo sus características demográficas y parámetros epidemiológicos.
 
-- Una **IRI única** con el formato `{base_ontología}#{label}`
-- Una o varias **clases** asociadas
-- **Object properties** que los relacionan con otros individuos
-- **Datatype properties** que describen sus atributos literales
+Los parámetros pueden ser **deterministas** (valor único) o **estocásticos** (con distribución de probabilidad). En el caso estocástico, se crea un individuo adicional que representa la distribución, que puede ser Normal, Uniforme, Beta o Gamma.
 
-**Ejemplo — parámetro epidemiológico estocástico:**
-
-Individual: Diabetes_Prevalence
-Classes:   EpidemiologicalParameter, SecondOrderUncertaintyParameter
+Individual: PoblacionEspanola
+Classes:   Population
 Properties:
-hasExpectedValue             → 0.05
-hasSource                    → "WHO 2023"
-hasUncertaintyCharacterization → Diabetes_Prevalence_Distribution
+hasDescription          → "Adultos en España con predisposición genética"
+hasGeographicalContext  → "Spain @https://www.wikidata.org/wiki/Q29"
+hasMinAge               → 18
+hasMaxAge               → 75
+hasSize                 → 540963
+hasAge                  → PoblacionEspanola_Age
+hasSex                  → PoblacionEspanola_FemaleProportion
+hasLifeExpectancy       → PoblacionEspanola_LifeExpectancy
+hasEpidemiologicalParameter → Enfermedad_Prevalencia
+hasEpidemiologicalParameter → Enfermedad_Incidencia
+hasEpidemiologicalParameter → Enfermedad_Mortalidad
 
-Individual: Diabetes_Prevalence_Distribution
+Individual: Enfermedad_Prevalencia
+Classes:   Parameter, EpidemiologicalParameter, SecondOrderUncertaintyParameter
+Properties:
+hasExpectedValue              → 0.0000147885
+hasSource                     → "PubMed 2023"
+hasDataItemType               → DI_Prevalence
+hasUncertaintyCharacterization → Enfermedad_Prevalencia_Distribution
+
+Individual: Enfermedad_Prevalencia_Distribution
 Classes:   BetaDistributionExpression
 Properties:
-hasAlfaParameter  → 2.0
-hasBetaParameter  → 38.0
+hasAlfaParameter → 2.0
+hasBetaParameter → 38.0
+
+
+
+---
+
+## 6. Modelado de intervenciones
+
+Las intervenciones representan estrategias terapéuticas, de cribado o diagnóstico evaluadas en el modelo. Para cada una se pueden definir costes, utilidades y efectos modificadores.
+
+Los tipos disponibles son `TherapeuticIntervention`, `ScreeningIntervention` y `DiagnosisIntervention`. Las intervenciones de cribado y diagnóstico admiten adicionalmente parámetros de sensibilidad y especificidad.
+
+Cada coste, utilidad o efecto se modela como un individuo independiente de tipo `Parameter`, permitiendo expresar su incertidumbre mediante distribuciones.
+
+Individual: ProgramaCribadoNeonatal
+Classes:   ScreeningIntervention
+Properties:
+isAssessedIntervention → true
+hasDescription         → "Detección precoz de la enfermedad X en recién nacidos"
+hasCost                → ProgramaCribadoNeonatal_CostePrograma
+hasUtility             → ProgramaCribadoNeonatal_CalidadDeVida
+hasSensitivity         → ProgramaCribadoNeonatal_Sensibilidad
+hasSpecificity         → ProgramaCribadoNeonatal_Especificidad
+involvesModification   → ProgramaCribadoNeonatal_EfectoDeteccion
+
+Individual: ProgramaCribadoNeonatal_CostePrograma
+Classes:   Parameter, Cost, SecondOrderUncertaintyParameter
+Properties:
+hasExpectedValue              → 500.0
+appliesOneTime                → false
+hasYear                       → 2023
+hasSource                     → "Ministerio de Sanidad 2023"
+hasDataItemType               → Currency_Euro
+hasUncertaintyCharacterization → ProgramaCribadoNeonatal_CostePrograma_Distribution
+
+Individual: ProgramaCribadoNeonatal_EfectoDeteccion
+Classes:   Parameter, ModifierParameter, SecondOrderUncertaintyParameter
+Properties:
+hasExpectedValue → 0.45
+hasDescription   → "Reduce la mortalidad un 45%"
+hasDataItemType  → DI_RelativeRisk
+modifies         → Enfermedad_Mortalidad
